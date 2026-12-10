@@ -13,7 +13,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Setup Java
@@ -26,7 +26,9 @@ jobs:
         run: npm ci
 
       - name: Prebuild Android project
-        run: npx expo prebuild --platform android --non-interactive
+        env:
+          CI: true
+        run: npx expo prebuild --platform android
 
       - name: Build APK with Gradle
         run: cd android && ./gradlew assembleRelease
