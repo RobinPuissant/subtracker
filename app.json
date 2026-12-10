@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "SubTracker",
+    "slug": "subtracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F7F9"
+    },
+    "android": {
+      "package": "com.paul.subtracker",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F6F7F9"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8d43bfe5-c36a-4814-88be-dd5bd344f225"
+      }
+    }
+  }
+}
