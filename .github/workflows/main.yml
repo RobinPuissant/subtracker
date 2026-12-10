@@ -35,6 +35,14 @@ jobs:
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
+
+      - name: Create adaptive-icon.png in shell
+        shell: bash
+        run: |
+          mkdir -p assets
+          if [ ! -f assets/adaptive-icon.png ]; then
+            node -e 'const fs=require("fs");const zlib=require("zlib");const w=1024,h=1024;const raw=Buffer.alloc((w*4+1)*h);for(let y=0;y<h;y++){raw[y*(w*4+1)]=0;for(let x=0;x<w;x++){const i=y*(w*4+1)+1+x*4;raw[i]=37;raw[i+1]=99;raw[i+2]=235;raw[i+3]=255;}}const crc=(b)=>{let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(c&1?0xedb88320:0);}return (c^0xffffffff)>>>0;};const chunk=(t,d)=>{const len=Buffer.alloc(4);len.writeUInt32BE(d.length,0);const type=Buffer.from(t,"ascii");const crcBuf=Buffer.alloc(4);crcBuf.writeUInt32BE(crc(Buffer.concat([type,d])),0);return Buffer.concat([len,type,d,crcBuf]);};const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(w,0);ihdr.writeUInt32BE(h,4);ihdr[8]=8;ihdr[9]=6;const idat=zlib.deflateSync(raw);fs.writeFileSync("assets/adaptive-icon.png",Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk("IHDR",ihdr),chunk("IDAT",idat),chunk("IEND",Buffer.alloc(0))]));'
+          fi
         with:
           name: subtracker-release-apk
           path: android/app/build/outputs/apk/release/*.apk
